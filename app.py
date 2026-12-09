@@ -6,13 +6,21 @@ import mysql.connector
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = os.getenv("SECRET_KEY") or os.urandom(24)  # Needed for flash messages
+
+# Secret key
+secret_key = os.getenv("SECRET_KEY")
+
+if not secret_key:
+    raise RuntimeError("SECRET_KEY is missing from environment variables.")
+
+app.secret_key = secret_key
 
 # Database configuration
 db_config = {
     'user': os.getenv('DB_USER'),
-    'password': os.getenv('DB_PASSWORD', ''),
+    'password': os.getenv('DB_PASSWORD'),
     'host': os.getenv('DB_HOST', '127.0.0.1'),
+    'port': int(os.getenv('DB_PORT', '3306')),
     'database': os.getenv('DB_NAME', 'teacher_db')
 }
 
@@ -99,4 +107,4 @@ def delete_teacher(id):
     return redirect(url_for('index'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
