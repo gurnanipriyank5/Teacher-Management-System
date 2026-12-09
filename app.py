@@ -20,7 +20,7 @@ db_config = {
     'user': os.getenv('DB_USER'),
     'password': os.getenv('DB_PASSWORD'),
     'host': os.getenv('DB_HOST', '127.0.0.1'),
-    'port': int(os.getenv('DB_PORT', '3306')),
+    'port': int(os.getenv('DB_PORT') or '3306'),
     'database': os.getenv('DB_NAME', 'teacher_db')
 }
 
@@ -92,7 +92,7 @@ def update_teacher(id):
 @app.route('/delete/<int:id>', methods=['POST'])
 def delete_teacher(id):
     conn = get_db_connection()
-    if conn:
+    if conn:git status
         cursor = conn.cursor()
         try:
             cursor.execute("DELETE FROM teachers WHERE id=%s", (id,))
